@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The International Collection</title>
-<meta name="claude:search" content="Campaign landing page for The International Collection by Private Luxury Collection: seven selected property developments across Abu Dhabi, Dubai, Mauritius, Montenegro, Cyprus, Brazil and the Algarve. A visitor arriving from an advert sees that development first, then a two-step information request form; a collection visitor sees the developments first. Editorial black, off-white and gold design with serif headings, like a private sale catalogue.">
+<meta name="claude:search" content="Campaign landing page for The International Collection by Private Luxury Collection: seven selected property developments across Abu Dhabi, Dubai, Mauritius, Montenegro, Greece, Brazil and the Algarve. A visitor arriving from an advert sees that development first, then a two-step information request form; a collection visitor sees the developments first. Editorial black, off-white and gold design with serif headings, like a private sale catalogue.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://cdn.proppy.app">
@@ -69,7 +69,7 @@ h1,h2,h3{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;text-wrap
     <span class="note" id="heroNote">Live page: CRM photo</span>
   </div>
   <div class="wrap">
-    <p class="eyebrow" id="heroEyebrow">Abu Dhabi · Dubai · Mauritius · Montenegro · Cyprus · Brazil · Algarve</p>
+    <p class="eyebrow" id="heroEyebrow">Abu Dhabi · Dubai · Mauritius · Montenegro · Greece · Brazil · Algarve</p>
     <h1 id="heroTitle">International property. A more considered approach.</h1>
     <p class="sub" id="heroSub">Seven selected developments, from Abu Dhabi to the Algarve. Private Luxury Collection is your single point of contact for development information, introductions to the developer and guidance throughout your enquiry.</p>
     <div class="row">
@@ -266,7 +266,7 @@ const DEV=[
  {id:'iconic',ref:'PL/1217',name:'Iconic Residences',place:'Dubai Internet City, Dubai',story:'Interiors by Pininfarina, minutes from the Palm.',eur:'€822,000',gbp:'£690,000',min:690,facts:['One to four-bedroom apartments','Sea-facing infinity pool','Handover late 2027'],img:'391579/ecac29bf-4fa9-4c6f-a63e-6faaf6a34cf6.jpg'},
  {id:'legend-hill',ref:'PL/1198',name:'Legend Hill',place:'Tamarin, Mauritius',story:'52 residences between the mountain and the Indian Ocean.',eur:'€1,100,000',gbp:'£920,000',min:920,facts:['Villas, apartments and penthouses','Four-bedroom villas with infinity pools','Restaurant led by Michelin-starred chef Glenn Viel'],img:'389535/03edbcea-761f-4718-9962-c0743eeec462.jpg'},
  {id:'the-peaks',ref:'PL/976',name:'The Peaks, Luštica Bay',place:'Tivat, Montenegro',story:"On Montenegro's first championship golf course.",eur:'€1,156,000',gbp:'£970,000',min:970,facts:['Villas, townhouses and apartments','18-hole course designed by Gary Player','Elevated Adriatic views'],img:'371387/959ace70-a3e9-4b5c-b766-bfca22a320b7.jpg'},
- {id:'beachside',ref:'PL/1442',name:'Beachside Villas',place:'Polis–Gialia, Cyprus',story:'28 homes beside a sandy beach near the Akamas Peninsula.',eur:'€958,000',gbp:'£800,000',min:800,facts:['Two and three-bedroom villas','130 to 187 m², including verandas','Polis about 12 minutes away'],img:'393036/a7e4b146-5b9e-43c0-a2ed-601284288ad9.jpeg'},
+ {id:'leptos',ref:'PL/1646',name:'Leptos Beach Villas',place:'Crete and the Cyclades, Greece',story:'Villas by the sea on Crete and in the Cyclades, from Leptos.',eur:'€1,130,500',gbp:'£950,000',min:946,facts:['Maleme Beach Villas, near Chania, Crete','Golden Coast Beach Villas, the Cyclades','A five-bedroom seafront villa near Chania'],img:'394320/5e5d295c-90c2-430b-8773-b3b42d0a93d5.jpg'},
  {id:'entreaguas',ref:'PL/1075',name:'EntreÁguas Milagres',place:'Patacho Beach, Alagoas, Brazil',story:'Every residence opens onto the beach.',eur:'€3,095,000',gbp:'£2,590,000',min:2590,facts:["Beachfront on Brazil's Coral Coast",'Private beach club and spa','Architecture by Marcelo Franco'],img:'375492/43fce724-140e-4f30-9004-843a5ab83757.jpeg'},
  {id:'camaleao',ref:'PL/1158',name:'Camaleão',place:'Castro Marim, Algarve, Portugal',story:'Award-winning design, 600 metres from the beach.',eur:'€580,000',gbp:'£485,000',min:485,facts:['Apartments and two-bedroom villas with private pools','Architecture by Luís Rebelo de Andrade','Beside the Castro Marim nature reserve'],img:'384533/73f7ae50-dbd6-494e-bbd1-81298a4dd00d.jpg'}
 ];
@@ -319,7 +319,7 @@ function render(){
     const f=DEV[0];
     $('heroPhoto').innerHTML=photo(f,2000)+(LIVE?'':'<span class="note">Live page: '+esc(f.name)+' CRM photo</span>');
     $('heroPhoto').setAttribute('aria-label',f.name+', '+f.place);
-    $('heroEyebrow').textContent='Abu Dhabi · Dubai · Mauritius · Montenegro · Cyprus · Brazil · Algarve';
+    $('heroEyebrow').textContent='Abu Dhabi · Dubai · Mauritius · Montenegro · Greece · Brazil · Algarve';
     $('heroTitle').textContent='International property. A more considered approach.';
     $('heroSub').textContent='Seven selected developments, from Abu Dhabi to the Algarve. Private Luxury Collection is your single point of contact for development information, introductions to the developer and guidance throughout your enquiry.';
     $('heroCta').textContent='Explore the developments';$('heroCta').href='#collection';delete $('heroCta').dataset.go;
@@ -399,7 +399,7 @@ $('form').addEventListener('submit',e=>{
   const lowAll=fits.length===0,cheaper=DEV.filter(d=>mid>=d.min*0.9&&!picked.includes(d));
   const parts=name.split(/\s+/);
   // Adviser routing: copied on the lead email (the lead itself always goes to leads@ for the CRM).
-  const ADVISERS={riviera:['natanya'],iconic:['natanya'],beachside:['natanya'],leptos:['natanya'],entreaguas:['alexandra'],'legend-hill':['joana','keely'],'the-peaks':['joana','keely'],camaleao:['joana','keely']};
+  const ADVISERS={riviera:['natanya'],iconic:['natanya'],leptos:['natanya'],entreaguas:['alexandra'],'legend-hill':['joana','keely'],'the-peaks':['joana','keely'],camaleao:['joana','keely']};
   const adv=[...new Set(picked.flatMap(d=>ADVISERS[d.id]||['joana','keely']))].map(n=>n+'@privateluxurycollection.com').join(',');
   const lead={ADVISER:adv,EMAIL:mail,FNAME:parts[0],LNAME:parts.slice(1).join(' '),PHONE:tel,DEVS:picked.map(d=>d.name+' ('+d.ref+')').join(', '),PROPREF:main?main.ref:'',IBUDGET:budget,ITIMELINE:when,MKTOPTIN:$('optin').checked?'yes':'no',ENTRY:current?current.name:'Collection',QUAL:suitable?'potentially suitable':(lowAll?'below development price':'longer timeframe'),PURPOSE:$('purpose').value,RESIDENT:$('country').value,PREFCONT:$('contact').value,ADSOURCE:Object.entries(meta).map(([k,v])=>k+'='+v).join('&')};
   $('send').disabled=true;$('send').textContent='Sending…';
