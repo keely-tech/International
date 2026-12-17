@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The International Collection</title>
+<meta name="claude:search" content="Campaign landing page for The International Collection by Private Luxury Collection: seven selected property developments across Abu Dhabi, Dubai, Mauritius, Montenegro, Cyprus, Brazil and the Algarve. A visitor arriving from an advert sees that development first, then a two-step information request form; a collection visitor sees the developments first. Editorial black, off-white and gold design with serif headings, like a private sale catalogue.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.proppy.app">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet private-sale catalogue, formal and assured, never salesy.
+   IDEA: the entry a private bank hands a client: one development first, the rest of the collection behind it.
+   PICTURE: full-bleed photograph of the development the visitor tapped (CRM image).
+   COLOUR and TYPE: PLC black #0F0F12, off-white #F7F7F5, gold #B7A26A, grey #2A2A2E; Libre Baskerville + Inter.
+   LAYOUT: hero (development or collection), credentials, two-step form, trust points, collection, footer; sticky enquiry bar on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#F7F7F5,#0F0F12);--ink:light-dark(#0F0F12,#F7F7F5);--soft:light-dark(#2A2A2E,#cfcbc0);--mute:light-dark(#62626a,#9b978c);--rule:light-dark(#dcd8cc,#2e2e33);--card:light-dark(#ffffff,#17171b);--gold:#B7A26A;--black:#0F0F12;--off:#F7F7F5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--gold);background:var(--gold);color:var(--black);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover,.btn:focus-visible{background:transparent;color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--gold)}.btn.ghost:hover{background:var(--gold);color:var(--black)}
+.link{color:var(--gold);font-weight:500;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.photo{position:relative;background:linear-gradient(160deg,#3a3a40,#1b1b20 60%,#2a2620);overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .note{position:absolute;left:12px;bottom:10px;font-size:13px;color:#d8d2bf;background:rgba(15,15,18,.7);padding:3px 8px;z-index:1}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:absolute;inset:0 0 auto;z-index:3;color:var(--off)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px}
+.mark{font-family:'Libre Baskerville',serif;font-size:14px;letter-spacing:.06em;color:var(--off);text-decoration:none}
+.mark b{color:var(--gold);font-weight:400}
+.hero{position:relative;min-height:min(86svh,740px);display:flex;align-items:flex-end;color:var(--off);background:var(--black)}
+.hero .photo{position:absolute;inset:0}
+.hero .photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,15,18,.55) 0%,rgba(15,15,18,.05) 35%,rgba(15,15,18,.88) 100%)}
+.hero .photo .note{top:84px;bottom:auto;left:auto;right:max(5vw,16px)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:clamp(36px,6vw,80px);width:100%}
+.eyebrow{font-size:14px;color:#d8d2bf;margin:0 0 12px}
+.hero h1{font-size:clamp(34px,5.2vw,56px);line-height:1.05;max-width:18ch}
+.hero .sub{max-width:58ch;margin:18px 0 26px;font-size:17px;color:#e4e0d6}
+.hero .sub b{font-family:'Libre Baskerville',serif;font-weight:400;color:var(--off);white-space:nowrap}
+.hero .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.hero .row .link{color:#e4e0d6}
+@media(max-width:600px){.hide-s{display:none}.top .btn{display:none}}
+</style>
+<style>
+.pv{position:relative;z-index:4;background:#2a2a2e;color:#e4e0d6;font-size:14px}
+.pv .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding-block:10px}
+.pv a{color:var(--gold);text-underline-offset:3px}
+</style>
+<nav class="pv" id="pv" hidden aria-label="Preview only"><div class="wrap"><span>Preview only, see the page as an ad visitor would:</span><span id="pvLinks"></span></div></nav>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#">Private Luxury Collection<span class="hide-s"> <b>·</b> The International Collection</span></a>
+  <a class="btn ghost" href="#enquire" data-go="form">Request information</a>
+</div></header>
+<section class="hero" id="hero">
+  <div class="photo" id="heroPhoto" role="img" aria-label="">
+    <span class="note" id="heroNote">Live page: CRM photo</span>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow" id="heroEyebrow">Abu Dhabi · Dubai · Mauritius · Montenegro · Cyprus · Brazil · Algarve</p>
+    <h1 id="heroTitle">International property. A more considered approach.</h1>
+    <p class="sub" id="heroSub">Seven selected developments, from Abu Dhabi to the Algarve. Private Luxury Collection is your single point of contact for development information, introductions to the developer and guidance throughout your enquiry.</p>
+    <div class="row">
+      <a class="btn" href="#collection" id="heroCta">Explore the developments</a>
+      <a class="link" href="#enquire" id="heroAlt">Request information</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.cred{background:var(--black);color:#cfcbc0;border-top:1px solid #2a2a2e}
+.cred .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;padding-block:18px;font-size:14px}
+.cred b{font-family:'Libre Baskerville',serif;font-weight:400;color:var(--off)}
+</style>
+<section class="cred" aria-label="About Private Luxury Collection"><div class="wrap">
+  <span><b>TOP 100</b> Real Estate Agencies of the World, Luxury Lifestyle Awards 2026</span>
+  <span><b>20 years</b> in real estate</span>
+  <span><b>Over €100M</b> in sales</span>
+  <span><b>AMI 19171</b> licensed in Portugal</span>
+</div></section>
+
+<div id="flow">
+
+<style>
+.enquire{background:var(--black);color:var(--off);padding-block:clamp(44px,6vw,88px);scroll-margin-top:0}
+.enquire .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+.enquire h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+.enquire .lead{color:#cfcbc0;margin:16px 0 0;max-width:40ch}
+.enquire ol{margin:24px 0 0;padding-left:20px;color:#cfcbc0;display:grid;gap:8px}
+.steps{display:flex;gap:10px;align-items:center;font-size:14px;color:#9b978c;margin-bottom:18px}
+.steps i{display:inline-block;width:36px;height:2px;background:#3a3a40}.steps i.on{background:var(--gold)}
+form{display:grid;gap:18px}
+.f{display:grid;gap:6px}
+.f label,.f legend{font-size:15px;font-weight:500;color:var(--off);padding:0}
+.opt{font-weight:400;color:#9b978c;font-size:14px;margin-left:6px}
+.f .help{font-size:14px;color:#a9a59a;margin:0}
+.f input[type=text],.f input[type=email],.f input[type=tel],.f select{width:100%;min-height:50px;padding:10px 14px;font:16px Inter,sans-serif;color:var(--off);background:#1b1b20;border:1px solid #3a3a40;border-radius:0}
+.f select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.f input:focus,.f select:focus{border-color:var(--gold);outline:none}
+.f.bad input,.f.bad select{border-color:#e8a39a}
+.f .msg{font-size:14px;color:#e8a39a;margin:0;min-height:0}
+fieldset.f{border:0;margin:0;padding:0}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}
+.chk{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:10px;font-size:15px;color:#e4e0d6;cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--gold);flex:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.back{background:none;border:0;color:#cfcbc0;font:500 15px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.fine{font-size:14px;color:#a9a59a;margin:0}
+.thanks{border:1px solid var(--gold);padding:28px}
+.thanks h3{font-size:24px;margin-bottom:12px}
+.thanks p{color:#cfcbc0;margin:0 0 10px}
+@media(max-width:860px){.enquire .wrap{grid-template-columns:1fr}.enquire ol{display:none}}
+@media(max-width:520px){.checks,.two{grid-template-columns:1fr}}
+</style>
+<section class="enquire" id="enquire"><div class="wrap">
+  <div>
+    <h2 id="formTitle">Request development information</h2>
+    <p class="lead">Tell us what interests you. Your adviser will send the information and arrange a conversation, within one working day.</p>
+    <ol>
+      <li>Current pricing, floor plans and availability.</li>
+      <li>A conversation about what you are looking for, by phone, WhatsApp or email.</li>
+      <li>An introduction to the developer when you want to go further.</li>
+    </ol>
+  </div>
+  <div id="formbox">
+    <form id="form" novalidate>
+      <div class="steps" aria-hidden="true"><i class="on" id="dot1"></i><i id="dot2"></i><span id="stepLabel">Step 1 of 2</span></div>
+      <div id="step1">
+        <fieldset class="f" id="fDev"><legend>Which developments interest you?</legend><div class="checks" id="checks"></div><p class="msg"></p></fieldset>
+        <div class="two" style="margin-top:18px">
+          <div class="f" id="fBudget"><label for="budget">Approximate budget</label>
+            <select id="budget" name="BUDGET"><option value="">Choose</option><option value="450-750">£450,000 to £750,000</option><option value="750-1000">£750,000 to £1M</option><option value="1000-2000">£1M to £2M</option><option value="2000-3000">£2M to £3M</option><option value="3000-4500">£3M or more</option></select><p class="msg"></p></div>
+          <div class="f" id="fWhen"><label for="when">When are you looking to buy?</label>
+            <select id="when" name="TIMELINE"><option value="">Choose</option><option>Within 6 months</option><option>6 to 12 months</option><option>12 months or more</option><option>Researching my options</option></select><p class="msg"></p></div>
+        </div>
+        <div class="f" id="fPurpose" style="margin-top:18px"><label for="purpose">What best describes your interest? <span class="opt">Optional</span></label>
+          <select id="purpose" name="PURPOSE"><option value="">Choose</option><option>Second home or personal use</option><option>Relocation</option><option>Investment</option><option>Holiday home with rental income</option><option>Exploring the options</option></select></div>
+        <div class="actions" style="margin-top:22px"><button class="btn" type="button" id="next">Continue</button></div>
+      </div>
+      <div id="step2" hidden>
+        <div class="two">
+          <div class="f" id="fName"><label for="name">Full name</label><input id="name" name="FNAME" type="text" autocomplete="name"><p class="msg"></p></div>
+          <div class="f" id="fEmail"><label for="email">Email</label><input id="email" name="EMAIL" type="email" autocomplete="email" inputmode="email"><p class="msg"></p></div>
+        </div>
+        <div class="f" id="fPhone" style="margin-top:18px"><label for="phone">Phone, with country code</label><input id="phone" name="PHONE" type="tel" inputmode="tel" autocomplete="tel" placeholder="+44"><p class="msg"></p></div>
+        <div class="two" style="margin-top:18px">
+          <div class="f" id="fCountry"><label for="country">Country of residence</label>
+            <select id="country" name="RESIDENT"><option value="">Choose</option><option>United Kingdom</option><option>Ireland</option><option>Other</option></select><p class="msg"></p></div>
+          <div class="f" id="fContact"><label for="contact">How should we contact you?</label>
+            <select id="contact" name="PREFCONT"><option value="">Choose</option><option>Phone</option><option>WhatsApp</option><option>Email</option></select><p class="msg"></p></div>
+        </div>
+        <label class="chk" style="margin-top:6px"><input type="checkbox" id="optin" name="MARKETING" value="yes"> Send me occasional emails about new developments. I can unsubscribe at any time.</label>
+        <div class="actions" style="margin-top:18px"><button class="btn" type="submit" id="send">Request information</button><button class="back" type="button" id="back">Back</button></div>
+        <p class="fine" style="margin-top:14px">We use your details only to answer your enquiry. <a class="link" href="https://www.privateluxurycollection.com/privacy-policy" id="privacy" target="_blank" rel="noopener">Privacy policy</a></p>
+        <p class="msg" id="sendErr" role="alert"></p>
+      </div>
+    </form>
+  </div>
+</div></section>
+
+<style>
+.promise{border-bottom:1px solid var(--rule)}
+.promise .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);padding-block:clamp(44px,6vw,80px)}
+.phead{grid-column:1/-1}.phead h2,.process h2{font-size:clamp(26px,3vw,36px);line-height:1.15}.phead p{max-width:60ch;color:var(--soft);margin:14px 0 0}
+.process{border-bottom:1px solid var(--rule)}.process .wrap{padding-block:clamp(44px,6vw,80px)}
+.process ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.process b{font-family:'Libre Baskerville',serif;font-weight:400;color:var(--gold)}.process h3{font-size:18px;margin:8px 0 6px}.process p{margin:0;color:var(--soft)}
+@media(max-width:860px){.process ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.process ol{grid-template-columns:1fr}}
+.promise h3{font-size:19px;margin-bottom:8px}
+.promise p{margin:0;color:var(--soft)}
+@media(max-width:760px){.promise .wrap{grid-template-columns:1fr}}
+</style>
+<section class="promise" id="advisory"><div class="wrap">
+  <header class="phead"><h2>Why enquire through Private Luxury Collection</h2><p>Buying abroad takes more than a floor plan. It takes clear information, a sense of how the purchase works locally, and the right people on the other end of the phone.</p></header>
+  <div><h3>Chosen with care</h3><p>Seven developments we would show our own clients.</p></div>
+  <div><h3>One adviser throughout</h3><p>An English-speaking PLC adviser handles your enquiry from the first conversation to the introduction.</p></div>
+  <div><h3>Direct with the developer</h3><p>We work directly with each developer, so your questions reach the people who can answer them.</p></div>
+</div></section>
+
+<section class="process" id="process"><div class="wrap">
+  <h2>What happens after you enquire</h2>
+  <ol>
+    <li><b>01</b><h3>Tell us what interests you</h3><p>Choose the developments, your budget and your timing.</p></li>
+    <li><b>02</b><h3>Receive the information</h3><p>Your adviser sends current pricing, floor plans and availability.</p></li>
+    <li><b>03</b><h3>Talk it through</h3><p>A conversation about the options and how buying works in that country.</p></li>
+    <li><b>04</b><h3>Meet the developer</h3><p>When you want to go further, we introduce you directly.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.collection{padding-block:clamp(48px,7vw,96px)}
+.collection header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:clamp(28px,4vw,44px)}
+.collection h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+.collection header p{margin:0;max-width:46ch;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(20px,2.4vw,32px)}
+.entry{background:var(--card);border:1px solid var(--rule);display:flex;flex-direction:column}
+.entry .photo{aspect-ratio:4/3}
+.entry .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.place{font-size:14px;color:var(--mute)}
+.entry h3{font-size:22px;line-height:1.2}
+.story{margin:0;color:var(--soft)}
+.price{font-family:'Libre Baskerville',serif;font-size:17px;white-space:nowrap}
+.price small{font-family:Inter,sans-serif;font-size:14px;color:var(--mute)}
+.facts{list-style:none;margin:4px 0 0;padding:12px 0 0;border-top:1px solid var(--rule);display:grid;gap:4px;font-size:15px;color:var(--soft)}
+.entry .btn{margin-top:auto;align-self:flex-start}
+.small{font-size:14px;color:var(--mute);margin-top:22px}
+@media(min-width:1000px){.entry.wide{grid-column:1/-1;flex-direction:row}.entry.wide .photo{aspect-ratio:auto;flex:0 0 50%;min-height:340px}.entry.wide .body{padding:32px 36px}}
+</style>
+<section class="collection" id="collection"><div class="wrap">
+  <header>
+    <h2 id="collTitle">Seven developments, one adviser</h2>
+    <p>Each offers a different setting and kind of home. Request information on one, or tell us which you would like to compare.</p>
+  </header>
+  <div class="grid" id="grid"></div>
+  <p class="small">Indicative starting prices as listed on 30 November 2026, set by each developer. Availability and final pricing are confirmed by the developer. Prices are set in euros; sterling figures are indicative only and move with the exchange rate.</p>
+</div></section>
+
+</div>
+
+<style>
+footer.legal .wrap{padding-block:28px 96px;font-size:14px;color:var(--mute);display:grid;gap:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom));background:rgba(15,15,18,.96);border-top:1px solid #2a2a2e;transform:translateY(110%);transition:transform .25s}
+.bar.show{transform:none}.bar .btn{width:100%}
+@media(min-width:861px){.bar{display:none}}
+.consent{position:fixed;left:max(5vw,16px);right:max(5vw,16px);bottom:16px;z-index:6;max-width:560px;background:var(--card);color:var(--ink);border:1px solid var(--rule);box-shadow:0 10px 30px rgba(0,0,0,.25);padding:18px 20px;display:grid;gap:12px}
+.consent p{margin:0;font-size:15px;color:var(--soft)}
+.consent .actions .btn{min-height:44px}
+</style>
+<footer class="legal"><div class="wrap">
+  <span>Private Luxury Collection (AMI 19171), Vilamoura, Algarve, Portugal, is a licensed real estate agency in Portugal. International developments are presented in collaboration with their developers, who set prices, specifications and availability. Any purchase is subject to the laws and procedures of the country concerned.</span>
+  <span>info@privateluxurycollection.com · +351 915 471 151</span>
+</div></footer>
+<div class="bar" id="bar"><a class="btn" href="#enquire" data-go="form" id="barCta">Request information</a></div>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Cookie choice">
+  <p>We use cookies from Meta and Google Analytics to measure our advertising and how this page is used. You can accept or decline; the page works either way.</p>
+  <div class="actions"><button class="btn" type="button" id="cAccept">Accept</button><button class="btn ghost" type="button" id="cDecline">Decline</button></div>
+</div>
+
+<script>
+{
+/* ---------- Live settings ---------- */
+const LIVE=true;               // true on international.privateluxurycollection.com: loads CRM photos
+const PIXEL_ID='7977617505597315'; // Private Luxury Collection's pixel - Live
+const GA4_ID='G-7DCVW0VGLF';     // same GA4 stream as privateluxurycollection.com
+const MC_ACTION='https://privateluxurycollection.us20.list-manage.com/subscribe/post?u=4051acad84cfd980d437aa7bc&id=e3334944b5&f_id=00895feef0'; // Mailchimp embedded form "International Collection"
+const MC_TAG_ID='4243550';      // Mailchimp tag "International Collection"
+const MC_HONEYPOT='b_4051acad84cfd980d437aa7bc_e3334944b5';
+const BOOKING_URL='';           // Cal.com team booking link, shown on the thank-you message when set
+const CDN='https://cdn.proppy.app/propertyfiles/2461/';
+
+const DEV=[
+ {id:'riviera',ref:'PL/1248',name:'Riviera Residences',place:'Al Reem Island, Abu Dhabi',story:'A new waterfront address on Al Reem Island.',eur:'€787,000',gbp:'£660,000',min:660,facts:['One to three-bedroom apartments','Four pools, including a sports pool','Planned waterfront promenade'],img:'391646/dfd9c357-43db-463f-b869-e8e5816aeda0.jpg'},
+ {id:'iconic',ref:'PL/1217',name:'Iconic Residences',place:'Dubai Internet City, Dubai',story:'Interiors by Pininfarina, minutes from the Palm.',eur:'€822,000',gbp:'£690,000',min:690,facts:['One to four-bedroom apartments','Sea-facing infinity pool','Handover late 2027'],img:'391579/ecac29bf-4fa9-4c6f-a63e-6faaf6a34cf6.jpg'},
+ {id:'legend-hill',ref:'PL/1198',name:'Legend Hill',place:'Tamarin, Mauritius',story:'52 residences between the mountain and the Indian Ocean.',eur:'€1,100,000',gbp:'£920,000',min:920,facts:['Villas, apartments and penthouses','Four-bedroom villas with infinity pools','Restaurant led by Michelin-starred chef Glenn Viel'],img:'389535/03edbcea-761f-4718-9962-c0743eeec462.jpg'},
+ {id:'the-peaks',ref:'PL/976',name:'The Peaks, Luštica Bay',place:'Tivat, Montenegro',story:"On Montenegro's first championship golf course.",eur:'€1,156,000',gbp:'£970,000',min:970,facts:['Villas, townhouses and apartments','18-hole course designed by Gary Player','Elevated Adriatic views'],img:'371387/959ace70-a3e9-4b5c-b766-bfca22a320b7.jpg'},
+ {id:'beachside',ref:'PL/1442',name:'Beachside Villas',place:'Polis–Gialia, Cyprus',story:'28 homes beside a sandy beach near the Akamas Peninsula.',eur:'€958,000',gbp:'£800,000',min:800,facts:['Two and three-bedroom villas','130 to 187 m², including verandas','Polis about 12 minutes away'],img:'393036/a7e4b146-5b9e-43c0-a2ed-601284288ad9.jpeg'},
+ {id:'entreaguas',ref:'PL/1075',name:'EntreÁguas Milagres',place:'Patacho Beach, Alagoas, Brazil',story:'Every residence opens onto the beach.',eur:'€3,095,000',gbp:'£2,590,000',min:2590,facts:["Beachfront on Brazil's Coral Coast",'Private beach club and spa','Architecture by Marcelo Franco'],img:'375492/43fce724-140e-4f30-9004-843a5ab83757.jpeg'},
+ {id:'camaleao',ref:'PL/1158',name:'Camaleão',place:'Castro Marim, Algarve, Portugal',story:'Award-winning design, 600 metres from the beach.',eur:'€580,000',gbp:'£485,000',min:485,facts:['Apartments and two-bedroom villas with private pools','Architecture by Luís Rebelo de Andrade','Beside the Castro Marim nature reserve'],img:'384533/73f7ae50-dbd6-494e-bbd1-81298a4dd00d.jpg'}
+];
+const $=id=>document.getElementById(id);
+const track=(ev,data,custom)=>{if(window.fbq)fbq(custom?'trackCustom':'track',ev,data)};
+const gaEvent=(ev,data)=>{if(window.gtag)gtag('event',ev,data)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const photo=(d,w)=>LIVE?`<img src="${CDN}${d.img}?width=${w}" srcset="${CDN}${d.img}?width=800 800w, ${CDN}${d.img}?width=1400 1400w, ${CDN}${d.img}?width=2000 2000w" sizes="100vw" alt="" fetchpriority="high">`:'';
+
+/* ---------- Campaign details kept for the CRM ---------- */
+const q=new URLSearchParams(location.search);
+const meta={};['utm_source','utm_medium','utm_campaign','utm_content','fbclid'].forEach(k=>{if(q.get(k))meta[k]=q.get(k)});
+
+/* ---------- Collection ---------- */
+const card=(d,wide)=>`<article class="entry${wide?' wide':''}" data-card="${d.id}">
+  <div class="photo" role="img" aria-label="${esc(d.name)}, ${esc(d.place)}">${LIVE?`<img loading="lazy" src="${CDN}${d.img}?width=1000" srcset="${CDN}${d.img}?width=600 600w, ${CDN}${d.img}?width=1000 1000w" sizes="(max-width:700px) 100vw, 33vw" alt="">`:`<span class="note">Live page: CRM photo</span>`}</div>
+  <div class="body"><span class="place">${esc(d.place)}</span><h3>${esc(d.name)}</h3><p class="story">${esc(d.story)}</p>
+  <span class="price">From ${esc(d.eur)} <small>approx. ${esc(d.gbp)}</small></span>
+  <ul class="facts">${d.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+  <button class="btn" type="button" data-pick="${d.id}">Request information</button></div></article>`;
+$('checks').innerHTML=DEV.map(d=>`<label class="chk"><input type="checkbox" value="${esc(d.name)}" data-id="${d.id}"> ${esc(d.name)}</label>`).join('');
+
+/* ---------- Preview switcher (never shown on the live page) ---------- */
+if(!LIVE){$('pv').hidden=false;$('pvLinks').innerHTML=['<a href="#">Collection</a>'].concat(DEV.map(d=>`<a href="#${d.id}">${esc(d.name)}</a>`)).join(' · ');document.querySelector('.top').style.top=$('pv').offsetHeight+'px'}
+
+/* ---------- Development view (arrives from an advert card: #riviera etc.) ---------- */
+let current=null;
+function render(){
+  const id=location.hash.slice(1);
+  const d=DEV.find(x=>x.id===id);
+  if(id==='thank-you')return;
+  current=d||null;
+  const others=d?DEV.filter(x=>x!==d):DEV;
+  $('grid').innerHTML=others.map((x,i)=>card(x,!d&&i===others.length-1)).join('');
+  $('collTitle').textContent=d?'Also in the collection':'Seven developments, one adviser';
+  // Order: a development visitor sees its form first; a collection visitor sees the developments first.
+  const order=d?['enquire','advisory','process','collection']:['collection','enquire','advisory','process'];
+  order.forEach(k=>$('flow').appendChild($(k)));
+  if(d){
+    $('heroPhoto').innerHTML=photo(d,2000)+(LIVE?'':'<span class="note">Live page: '+esc(d.name)+' CRM photo</span>');
+    $('heroPhoto').setAttribute('aria-label',d.name+', '+d.place);
+    $('heroEyebrow').textContent=d.place+' · The International Collection';
+    $('heroTitle').textContent=d.name;
+    $('heroSub').innerHTML=`${esc(d.story)} ${esc(d.facts[0])}. From <b>${esc(d.eur)}</b> (approx. ${esc(d.gbp)}). Presented by Private Luxury Collection, working directly with the developer.`;
+    $('heroCta').textContent='Request information';$('heroCta').href='#enquire';$('heroCta').dataset.go='form';
+    $('heroAlt').textContent='See the wider collection';$('heroAlt').href='#collection';
+    $('formTitle').textContent='Request '+d.name+' information';
+  }else{
+    const f=DEV[0];
+    $('heroPhoto').innerHTML=photo(f,2000)+(LIVE?'':'<span class="note">Live page: '+esc(f.name)+' CRM photo</span>');
+    $('heroPhoto').setAttribute('aria-label',f.name+', '+f.place);
+    $('heroEyebrow').textContent='Abu Dhabi · Dubai · Mauritius · Montenegro · Cyprus · Brazil · Algarve';
+    $('heroTitle').textContent='International property. A more considered approach.';
+    $('heroSub').textContent='Seven selected developments, from Abu Dhabi to the Algarve. Private Luxury Collection is your single point of contact for development information, introductions to the developer and guidance throughout your enquiry.';
+    $('heroCta').textContent='Explore the developments';$('heroCta').href='#collection';delete $('heroCta').dataset.go;
+    $('heroAlt').textContent='Request information';$('heroAlt').href='#enquire';
+    $('formTitle').textContent='Request development information';
+  }
+  document.querySelectorAll('#checks input').forEach(c=>{if(d&&c.dataset.id===d.id)c.checked=true});
+  if(d){track('ViewContent',{content_name:d.name,content_ids:[d.ref],content_type:'product'});gaEvent('view_item',{item_name:d.name,item_id:d.ref})}
+}
+render();
+addEventListener('hashchange',()=>{render();scrollTo({top:0})});
+
+/* ---------- Navigation to the form ---------- */
+function toForm(){$('enquire').scrollIntoView({behavior:'smooth'});setTimeout(()=>{const el=$('step1').hidden?$('name'):document.querySelector('#checks input');el&&el.focus({preventScroll:true})},500)}
+document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-go="form"]');if(go){e.preventDefault();toForm();return}
+  const nav=e.target.closest('#heroAlt,#heroCta');if(nav){e.preventDefault();nav.getAttribute('href')==='#enquire'?toForm():$('collection').scrollIntoView({behavior:'smooth'});return}
+  const p=e.target.closest('[data-pick]');if(p){const c=document.querySelector(`#checks input[data-id="${p.dataset.pick}"]`);if(c)c.checked=true;toForm()}
+});
+
+/* ---------- Sticky bar on phones: hidden over the hero and while the form is in view ---------- */
+const bar=$('bar');let heroOn=true,formOn=false;
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.target.id==='hero')heroOn=en.isIntersecting;else formOn=en.isIntersecting});bar.classList.toggle('show',!heroOn&&!formOn)},{threshold:0.05});
+io.observe($('hero'));io.observe($('enquire'));
+
+/* ---------- Consent and pixel ---------- */
+function loadPixel(){
+  if(window.fbq||!PIXEL_ID)return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',PIXEL_ID);fbq('track','PageView');
+}
+function loadGA(){
+  if(window.gtag||!GA4_ID)return;
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  gtag('js',new Date());gtag('config',GA4_ID,{page_title:document.title});
+  const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+GA4_ID;document.head.appendChild(t);
+}
+
+const choice=store.get('plc_consent');
+if(choice==='yes'){loadPixel();loadGA();if(current){track('ViewContent',{content_name:current.name,content_ids:[current.ref],content_type:'product'});gaEvent('view_item',{item_name:current.name,item_id:current.ref})}}else if(choice!=='no')$('consent').hidden=false;
+$('cAccept').onclick=()=>{store.set('plc_consent','yes');$('consent').hidden=true;loadPixel();loadGA();if(current){track('ViewContent',{content_name:current.name,content_ids:[current.ref],content_type:'product'});gaEvent('view_item',{item_name:current.name,item_id:current.ref})}};
+$('cDecline').onclick=()=>{store.set('plc_consent','no');$('consent').hidden=true};
+
+/* ---------- Two-step form ---------- */
+const setMsg=(id,t)=>{const f=$(id);f.classList.toggle('bad',!!t);f.querySelector('.msg').textContent=t||''};
+function step(n){
+  $('step1').hidden=n!==1;$('step2').hidden=n!==2;
+  $('dot2').classList.toggle('on',n===2);$('stepLabel').textContent='Step '+n+' of 2';
+  (n===2?$('name'):document.querySelector('#checks input')).focus({preventScroll:true});
+  $('enquire').scrollIntoView({behavior:'smooth'});
+}
+$('next').onclick=()=>{
+  const devs=[...document.querySelectorAll('#checks input:checked')];
+  setMsg('fDev',devs.length?'':'Choose at least one development.');
+  setMsg('fBudget',$('budget').value?'':'Choose a budget.');
+  setMsg('fWhen',$('when').value?'':'Choose a timeframe.');
+  if(devs.length&&$('budget').value&&$('when').value)step(2);
+};
+$('back').onclick=()=>step(1);
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(),mail=$('email').value.trim(),tel=$('phone').value.replace(/[\s()-]/g,'');
+  setMsg('fName',name.length>1?'':'Enter your name.');
+  setMsg('fEmail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?'':'Enter a valid email address.');
+  setMsg('fPhone',/^\+?\d{8,15}$/.test(tel)?'':'Enter your number with the country code, for example +44 7700 900123.');
+  setMsg('fCountry',$('country').value?'':'Choose a country.');
+  setMsg('fContact',$('contact').value?'':'Choose how we should contact you.');
+  if(!(name.length>1&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)&&/^\+?\d{8,15}$/.test(tel)&&$('country').value&&$('contact').value))return;
+  const picked=[...document.querySelectorAll('#checks input:checked')].map(c=>DEV.find(d=>d.id===c.dataset.id));
+  const devs=picked.map(d=>d.name);
+  const main=current&&picked.includes(current)?current:picked[0];
+  const bSel=$('budget'),budget=bSel.options[bSel.selectedIndex].text,[lo,hi]=bSel.value.split('-').map(Number),mid=(lo+hi)/2,when=$('when').value;
+  // "Potentially suitable": the middle of the budget band reaches the starting price (less 10%) of a chosen development,
+  // and they plan to buy within 12 months. Only an adviser confirms a qualified buyer, in the CRM.
+  const fits=picked.filter(d=>mid>=d.min*0.9);
+  const suitable=fits.length>0&&(when==='Within 6 months'||when==='6 to 12 months');
+  const lowAll=fits.length===0,cheaper=DEV.filter(d=>mid>=d.min*0.9&&!picked.includes(d));
+  const parts=name.split(/\s+/);
+  // Adviser routing: copied on the lead email (the lead itself always goes to leads@ for the CRM).
+  const ADVISERS={riviera:['natanya'],iconic:['natanya'],beachside:['natanya'],leptos:['natanya'],entreaguas:['alexandra'],'legend-hill':['joana','keely'],'the-peaks':['joana','keely'],camaleao:['joana','keely']};
+  const adv=[...new Set(picked.flatMap(d=>ADVISERS[d.id]||['joana','keely']))].map(n=>n+'@privateluxurycollection.com').join(',');
+  const lead={ADVISER:adv,EMAIL:mail,FNAME:parts[0],LNAME:parts.slice(1).join(' '),PHONE:tel,DEVS:picked.map(d=>d.name+' ('+d.ref+')').join(', '),PROPREF:main?main.ref:'',IBUDGET:budget,ITIMELINE:when,MKTOPTIN:$('optin').checked?'yes':'no',ENTRY:current?current.name:'Collection',QUAL:suitable?'potentially suitable':(lowAll?'below development price':'longer timeframe'),PURPOSE:$('purpose').value,RESIDENT:$('country').value,PREFCONT:$('contact').value,ADSOURCE:Object.entries(meta).map(([k,v])=>k+'='+v).join('&')};
+  $('send').disabled=true;$('send').textContent='Sending…';
+  send(lead).then(()=>{
+    track('Lead',{content_name:lead.DEVS,content_category:budget});
+    gaEvent('generate_lead',{lead_source:'international_collection',developments:lead.DEVS,entry:lead.ENTRY,budget:budget,suitability:lead.QUAL});
+    thanks(name.split(' ')[0],mail,lowAll,cheaper);
+  }).catch(()=>{$('send').disabled=false;$('send').textContent='Request information';$('sendErr').textContent='Sorry, that did not go through. Please try again, or email info@privateluxurycollection.com.'});
+});
+function send(lead){
+  if(!MC_ACTION||!LIVE)return Promise.resolve(); // preview: nothing is sent
+  return new Promise((ok,fail)=>{
+    const cb='mc'+Date.now(),u=new URL(MC_ACTION.replace('/post?','/post-json?'));
+    Object.entries(lead).forEach(([k,v])=>u.searchParams.set(k,v));
+    if(MC_TAG_ID)u.searchParams.set('tags',MC_TAG_ID);
+    u.searchParams.set(MC_HONEYPOT,'');
+    u.searchParams.set('c',cb);
+    const s=document.createElement('script');const t=setTimeout(()=>{cleanup();fail()},12000);
+    function cleanup(){clearTimeout(t);delete window[cb];s.remove()}
+    window[cb]=r=>{cleanup();(r&&(r.result==='success'||/already subscribed/i.test(r.msg||'')))?ok():fail()};
+    s.src=u.toString();s.onerror=()=>{cleanup();fail()};document.body.appendChild(s);
+  });
+}
+function thanks(first,mail,lowAll,cheaper){
+  const alt=lowAll&&cheaper.length?(cheaper.length<=2?`<p>The developments you chose start above the budget you gave, but ${cheaper.map(d=>esc(d.name)).join(' and ')} may suit. Your adviser can talk you through ${cheaper.length>1?'them':'it'}.</p>`:`<p>The developments you chose start above the budget you gave, but others in the collection may suit. Your adviser can talk you through them.</p>`):'';
+  $('formbox').innerHTML=`<div class="thanks" role="status"><h3>Thank you, ${esc(first)}. Your enquiry has been received.</h3>
+   <p>Your adviser will send the information to ${esc(mail)} and be in touch within one working day.</p>${alt}
+   ${BOOKING_URL?`<p><a class="btn" href="${esc(BOOKING_URL)}">Choose a time for a call</a></p>`:''}
+   </div>`;
+  try{history.replaceState(null,'','#thank-you')}catch(e){}
+  bar.remove();
+}
+}
+</script>
+</body>
+</html>
