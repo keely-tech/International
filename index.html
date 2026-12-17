@@ -279,7 +279,7 @@ const photo=(d,w)=>LIVE?`<img src="${CDN}${d.img}?width=${w}" srcset="${CDN}${d.
 
 /* ---------- Campaign details kept for the CRM ---------- */
 const q=new URLSearchParams(location.search);
-const meta={};['utm_source','utm_medium','utm_campaign','utm_content','fbclid'].forEach(k=>{if(q.get(k))meta[k]=q.get(k)});
+const meta={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','dev','fbclid'].forEach(k=>{if(q.get(k))meta[k]=q.get(k)});
 
 /* ---------- Collection ---------- */
 const card=(d,wide)=>`<article class="entry${wide?' wide':''}" data-card="${d.id}">
@@ -296,7 +296,7 @@ if(!LIVE){$('pv').hidden=false;$('pvLinks').innerHTML=['<a href="#">Collection</
 /* ---------- Development view (arrives from an advert card: #riviera etc.) ---------- */
 let current=null;
 function render(){
-  const id=location.hash.slice(1);
+  const id=(location.hash.slice(1).split(/[?&]/)[0])||q.get('dev')||'';
   const d=DEV.find(x=>x.id===id);
   if(id==='thank-you')return;
   current=d||null;
