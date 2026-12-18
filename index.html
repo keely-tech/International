@@ -76,6 +76,7 @@ h1,h2,h3{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;text-wrap
       <a class="btn" href="#collection" id="heroCta">Explore the developments</a>
       <a class="link" href="#enquire" id="heroAlt">Request information</a>
     </div>
+    <p class="sub" style="margin-top:18px;font-size:15px">Not sure where yet? <a class="link" href="#briefing">Join our private briefing in February</a>.</p>
   </div>
 </section>
 
@@ -198,7 +199,8 @@ fieldset.f{border:0;margin:0;padding:0}
           <div class="f" id="fContact"><label for="contact">How should we contact you?</label>
             <select id="contact" name="PREFCONT"><option value="">Choose</option><option>Phone</option><option>WhatsApp</option><option>Email</option></select><p class="msg"></p></div>
         </div>
-        <label class="chk" style="margin-top:6px"><input type="checkbox" id="optin" name="MARKETING" value="yes"> Send me occasional emails about new developments. I can unsubscribe at any time.</label>
+        <label class="chk" style="margin-top:6px"><input type="checkbox" id="brief" value="yes"> Also invite me to the private online briefing on buying abroad, in February.</label>
+        <label class="chk"><input type="checkbox" id="optin" name="MARKETING" value="yes"> Send me occasional emails about new developments. I can unsubscribe at any time.</label>
         <div class="actions" style="margin-top:18px"><button class="btn" type="submit" id="send">Request information</button><button class="back" type="button" id="back">Back</button></div>
         <p class="fine" style="margin-top:14px">We use your details only to answer your enquiry. <a class="link" href="https://www.privateluxurycollection.com/privacy-policy" id="privacy" target="_blank" rel="noopener">Privacy policy</a></p>
         <p class="msg" id="sendErr" role="alert"></p>
@@ -234,6 +236,48 @@ fieldset.f{border:0;margin:0;padding:0}
     <li><b>03</b><h3>Talk it through</h3><p>A conversation about the options and how buying works in that country.</p></li>
     <li><b>04</b><h3>Meet the developer</h3><p>When you want to go further, we introduce you directly.</p></li>
   </ol>
+</div></section>
+
+<style>
+.brief{border-bottom:1px solid var(--rule);background:var(--card)}
+.brief .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-block:clamp(48px,7vw,88px);align-items:start}
+.brief .eyebrow{margin:0 0 14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.brief h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+.brief .lead{color:var(--soft);margin:16px 0 0;max-width:56ch}
+.brief ul{list-style:none;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--rule);display:grid;gap:10px}
+.brief li{display:grid;grid-template-columns:22px 1fr;gap:8px;color:var(--soft)}
+.brief li:before{content:"";width:12px;height:1px;background:var(--gold);margin-top:13px}
+.bbox{background:var(--black);color:var(--off);padding:clamp(22px,3vw,32px)}
+.bbox h3{font-size:20px;margin:0 0 4px}
+.bbox .fine{margin-top:4px}
+.bbox form{gap:16px;margin-top:18px}
+@media(max-width:860px){.brief .wrap{grid-template-columns:1fr}}
+</style>
+<section class="brief" id="briefing"><div class="wrap">
+  <div>
+    <p class="eyebrow">Private briefing · February 2027</p>
+    <h2>Buying a home abroad, explained</h2>
+    <p class="lead">Not yet sure where, or how? In February we are holding a private online briefing for people considering a home outside their own country, with Private Luxury Collection and specialist partners.</p>
+    <ul>
+      <li>How the locations in the collection compare, as places to live and to own a home.</li>
+      <li>How buying works abroad: ownership, the process and the costs to expect.</li>
+      <li>The questions to ask about residence and tax before you buy.</li>
+    </ul>
+  </div>
+  <div class="bbox" id="bbox">
+    <h3>Register your interest</h3>
+    <p class="fine">We will email you the date and joining details in January.</p>
+    <form id="bform" novalidate>
+      <div class="two">
+        <div class="f" id="bfName"><label for="bname">Full name</label><input id="bname" type="text" autocomplete="name"><p class="msg"></p></div>
+        <div class="f" id="bfEmail"><label for="bemail">Email</label><input id="bemail" type="email" autocomplete="email" inputmode="email"><p class="msg"></p></div>
+      </div>
+      <fieldset class="f"><legend>Where are you considering? <span class="opt">Optional</span></legend><div class="checks" id="bchecks"></div></fieldset>
+      <div class="actions"><button class="btn" type="submit" id="bsend">Register interest</button></div>
+      <p class="fine">Your details stay with Private Luxury Collection and are used only to send you the briefing details. <a class="link" href="https://www.privateluxurycollection.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></p>
+      <p class="msg" id="bErr" role="alert"></p>
+    </form>
+  </div>
 </div></section>
 
 <style>
@@ -377,7 +421,7 @@ function render(){
   $('grid').innerHTML=others.map((x,i)=>card(x,!d&&i===others.length-1)).join('');
   $('collTitle').textContent=d?'Also in the collection':'Seven developments, one adviser';
   // Order: a development visitor sees its form first; a collection visitor sees the developments first.
-  const order=d?['detail','enquire','advisory','process','collection']:['collection','enquire','advisory','process','detail'];
+  const order=d?['detail','enquire','advisory','process','briefing','collection']:['collection','enquire','advisory','process','briefing','detail'];
   order.forEach(k=>$('flow').appendChild($(k)));
   const x=d&&DETAIL[d.id];
   $('detail').hidden=!x;
@@ -428,9 +472,9 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- Sticky bar on phones: hidden over the hero and while the form is in view ---------- */
-const bar=$('bar');let heroOn=true,formOn=false;
-const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.target.id==='hero')heroOn=en.isIntersecting;else formOn=en.isIntersecting});bar.classList.toggle('show',!heroOn&&!formOn)},{threshold:0.05});
-io.observe($('hero'));io.observe($('enquire'));
+const bar=$('bar');const seen={hero:true,enquire:false,briefing:false};
+const io=new IntersectionObserver(es=>{es.forEach(en=>{seen[en.target.id]=en.isIntersecting});bar.classList.toggle('show',!seen.hero&&!seen.enquire&&!seen.briefing)},{threshold:0.05});
+io.observe($('hero'));io.observe($('enquire'));io.observe($('briefing'));
 
 /* ---------- Consent and pixel ---------- */
 function loadPixel(){
@@ -488,13 +532,32 @@ $('form').addEventListener('submit',e=>{
   // Adviser routing: copied on the lead email (the lead itself always goes to leads@ for the CRM).
   const ADVISERS={riviera:['natanya'],iconic:['natanya'],leptos:['natanya'],entreaguas:['alexandra'],'legend-hill':['joana','keely'],'the-peaks':['joana','keely'],camaleao:['joana','keely']};
   const adv=[...new Set(picked.flatMap(d=>ADVISERS[d.id]||['joana','keely']))].map(n=>n+'@privateluxurycollection.com').join(',');
-  const lead={ADVISER:adv,EMAIL:mail,FNAME:parts[0],LNAME:parts.slice(1).join(' '),PHONE:tel,DEVS:picked.map(d=>d.name+' ('+d.ref+')').join(', '),PROPREF:main?main.ref:'',IBUDGET:budget,ITIMELINE:when,MKTOPTIN:$('optin').checked?'yes':'no',ENTRY:current?current.name:'Collection',QUAL:suitable?'potentially suitable':(lowAll?'below development price':'longer timeframe'),PURPOSE:$('purpose').value,RESIDENT:$('country').value,PREFCONT:$('contact').value,ADSOURCE:Object.entries(meta).map(([k,v])=>k+'='+v).join('&')};
+  const lead={ADVISER:adv,EMAIL:mail,FNAME:parts[0],LNAME:parts.slice(1).join(' '),PHONE:tel,DEVS:picked.map(d=>d.name+' ('+d.ref+')').join(', '),PROPREF:main?main.ref:'',IBUDGET:budget,ITIMELINE:when,MKTOPTIN:$('optin').checked?'yes':'no',ENTRY:(current?current.name:'Collection')+($('brief').checked?' · briefing invite requested':''),QUAL:suitable?'potentially suitable':(lowAll?'below development price':'longer timeframe'),PURPOSE:$('purpose').value,RESIDENT:$('country').value,PREFCONT:$('contact').value,ADSOURCE:Object.entries(meta).map(([k,v])=>k+'='+v).join('&')};
   $('send').disabled=true;$('send').textContent='Sending…';
   send(lead).then(()=>{
     track('Lead',{content_name:lead.DEVS,content_category:budget});
     gaEvent('generate_lead',{lead_source:'international_collection',developments:lead.DEVS,entry:lead.ENTRY,budget:budget,suitability:lead.QUAL});
-    thanks(name.split(' ')[0],mail,lowAll,cheaper);
+    thanks(name.split(' ')[0],mail,lowAll,cheaper,$('brief').checked);
   }).catch(()=>{$('send').disabled=false;$('send').textContent='Request information';$('sendErr').textContent='Sorry, that did not go through. Please try again, or email info@privateluxurycollection.com.'});
+});
+/* ---------- February briefing: register interest ---------- */
+const PLACES=['Abu Dhabi','Dubai','Mauritius','Montenegro','Greece','Brazil','Portugal','Not sure yet'];
+$('bchecks').innerHTML=PLACES.map((p,i)=>`<label class="chk"><input type="checkbox" value="${esc(p)}" id="bp${i}"> ${esc(p)}</label>`).join('');
+$('bform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('bname').value.trim(),mail=$('bemail').value.trim();
+  const okN=name.length>1,okM=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);
+  setMsg('bfName',okN?'':'Enter your name.');setMsg('bfEmail',okM?'':'Enter a valid email address.');
+  if(!(okN&&okM))return;
+  const places=[...document.querySelectorAll('#bchecks input:checked')].map(c=>c.value);
+  const parts=name.split(/\s+/);
+  const lead={ADVISER:'joana@privateluxurycollection.com,keely@privateluxurycollection.com',EMAIL:mail,FNAME:parts[0],LNAME:parts.slice(1).join(' '),DEVS:'Considering: '+(places.join(', ')||'not stated'),ENTRY:'Private briefing, February 2027 (registered interest)',QUAL:'briefing interest',MKTOPTIN:'briefing only',ADSOURCE:Object.entries(meta).map(([k,v])=>k+'='+v).join('&')};
+  $('bsend').disabled=true;$('bsend').textContent='Sending…';
+  send(lead).then(()=>{
+    track('CompleteRegistration',{content_name:'February briefing'});
+    gaEvent('sign_up',{method:'february_briefing',places:places.join(', ')});
+    $('bbox').innerHTML=`<div class="thanks" role="status" style="border:0;padding:0"><h3>Thank you, ${esc(parts[0])}.</h3><p>You are on the list for our private briefing in February. We will email the date and joining details to ${esc(mail)} in January.</p></div>`;
+  }).catch(()=>{$('bsend').disabled=false;$('bsend').textContent='Register interest';$('bErr').textContent='Sorry, that did not go through. Please try again, or email info@privateluxurycollection.com.'});
 });
 function send(lead){
   if(!MC_ACTION||!LIVE)return Promise.resolve(); // preview: nothing is sent
@@ -510,10 +573,11 @@ function send(lead){
     s.src=u.toString();s.onerror=()=>{cleanup();fail()};document.body.appendChild(s);
   });
 }
-function thanks(first,mail,lowAll,cheaper){
+function thanks(first,mail,lowAll,cheaper,brief){
   const alt=lowAll&&cheaper.length?(cheaper.length<=2?`<p>The developments you chose start above the budget you gave, but ${cheaper.map(d=>esc(d.name)).join(' and ')} may suit. Your adviser can talk you through ${cheaper.length>1?'them':'it'}.</p>`:`<p>The developments you chose start above the budget you gave, but others in the collection may suit. Your adviser can talk you through them.</p>`):'';
   $('formbox').innerHTML=`<div class="thanks" role="status"><h3>Thank you, ${esc(first)}. Your enquiry has been received.</h3>
    <p>Your adviser will send the information to ${esc(mail)} and be in touch within one working day.</p>${alt}
+   <p>${brief?'We will also send you an invitation to our private online briefing on buying abroad, in February.':'In February we are holding a private online briefing on buying abroad. Your adviser can add you to the list.'}</p>
    ${BOOKING_URL?`<p><a class="btn" href="${esc(BOOKING_URL)}">Choose a time for a call</a></p>`:''}
    </div>`;
   try{history.replaceState(null,'','#thank-you')}catch(e){}
