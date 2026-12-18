@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Private briefing: advert examples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F0F12;--paper:#F7F7F5;--gold:#B7A26A;--grey:#2A2A2E;--mid:#5d5d63;--line:#ddd9cc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--grey);font:15px/1.55 Inter,system-ui,sans-serif}
+.serif{font-family:'Libre Baskerville',Georgia,serif;font-weight:400}
+header{background:var(--ink);color:var(--paper);padding:56px 24px 40px}
+.wrap{max-width:1120px;margin:0 auto}
+.eyebrow{margin:0 0 14px;font-family:'Libre Baskerville',Georgia,serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+h1{margin:0;font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,46px);line-height:1.1}
+header p.lede{margin:14px 0 0;max-width:680px;color:#d8d4c9}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px;padding-top:18px;border-top:1px solid #3a3a40}
+.facts div{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a9a59a}
+.facts span{display:block;margin-top:4px;font-family:'Libre Baskerville',Georgia,serif;font-size:15px;letter-spacing:0;text-transform:none;color:var(--paper)}
+section{padding:56px 24px 8px}
+h2{margin:0 0 6px;font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:26px;color:var(--ink)}
+.sub{margin:0 0 26px;max-width:720px;color:var(--mid)}
+.rule{height:1px;background:var(--gold);width:64px;margin:0 0 18px}
+.toggle{display:inline-flex;border:1px solid var(--grey);margin:0 0 26px}
+.toggle button{font:500 13px Inter,sans-serif;padding:10px 16px;border:0;background:transparent;color:var(--grey);cursor:pointer;min-height:44px}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.row{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+.col{flex:1 1 300px;max-width:500px;min-width:0}
+.label{margin:0 0 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+/* feed post mock */
+.post{background:#fff;border:1px solid #e3e1da;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.who{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;font:12px 'Libre Baskerville',Georgia,serif;letter-spacing:.04em;flex:none}
+.who b{display:block;font-size:14px;color:var(--ink);font-weight:600}
+.who small{font-size:12px;color:#6b6b70}
+.msg{padding:0 14px 12px;font-size:14px;color:#1c1c1f}
+.ig .msg{padding:10px 14px 14px}
+.ig .msg b{font-weight:600;margin-right:4px}
+.track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px 14px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 78%;scroll-snap-align:start;border:1px solid #e3e1da;border-radius:8px;overflow:hidden;background:#fff}
+.card img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#ddd}
+.cbody{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;background:#f4f4f2}
+.cbody b{display:block;font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.3}
+.cbody span{display:block;font-size:12px;color:#5d5d63;line-height:1.35;margin-top:2px}
+.cta{flex:none;font:600 12.5px Inter,sans-serif;padding:8px 12px;border-radius:6px;background:#e4e4e1;color:var(--ink);white-space:nowrap}
+.ig .track{padding:0;gap:0}
+.ig .card{flex:0 0 100%;border:0;border-radius:0}
+.ig .cbody{background:#fff;border-top:1px solid #eee}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:0 14px 12px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid #d8d6cf;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dots{display:flex;gap:5px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#cfcfcf}
+.dots i.on{background:var(--ink)}
+/* vertical */
+.phones{display:flex;flex-wrap:wrap;gap:28px}
+.phone{flex:0 1 300px;min-width:0}
+.screen{position:relative;width:100%;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 10px 30px rgba(15,15,18,.18)}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.over{position:absolute;left:0;right:0;bottom:0;padding:70px 14px 16px;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0));color:#fff}
+.over .who{padding:0 0 8px}
+.over .who b{color:#fff}.over .who small{color:#ddd}
+.over p{margin:0 0 12px;font-size:12.5px;line-height:1.45}
+.over .go{display:block;text-align:center;background:#fff;color:var(--ink);font:600 13px Inter,sans-serif;padding:10px;border-radius:8px}
+.top{position:absolute;top:12px;left:14px;right:14px;height:2px;background:rgba(255,255,255,.35);border-radius:2px}
+.cap{margin:10px 2px 0;font-size:13px;color:var(--mid)}
+.panel{background:var(--ink);color:#d8d4c9;padding:26px 28px;display:flex;flex-wrap:wrap;gap:28px;margin-top:8px}
+.panel>div{flex:1 1 300px}
+.panel h3{margin:0 0 8px;font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:17px;color:var(--paper)}
+.panel p{margin:0;font-size:14px}
+.panel a{color:var(--gold)}
+footer{margin-top:56px;padding:22px 24px 40px;border-top:1px solid var(--line);font-size:12px;color:var(--mid)}
+@media (prefers-reduced-motion: reduce){.track{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<p class="eyebrow">Private Luxury Collection · Draft for discussion</p>
+<h1>The February briefing: advert examples</h1>
+<p class="lede">How the private briefing with Immigrant Invest could appear in The International Collection campaign on Facebook and Instagram. Wording, date and speakers are still to be agreed.</p>
+<div class="facts">
+<div>Briefing<span>Online · February 2027 (date TBC)</span></div>
+<div>Promotion<span>From mid-January</span></div>
+<div>Registration<span>international.privateluxurycollection.com/#briefing</span></div>
+</div>
+</div>
+</header>
+<main>
+<section>
+<div class="wrap">
+<div class="rule"></div>
+<h2>1. A closing card in the collection carousel</h2>
+<p class="sub">The briefing becomes the last card in the existing carousel, after the seven developments. It gives anyone not yet sure where to buy a next step. It opens here on that card; swipe back to see the developments.</p>
+<div class="row">
+<div class="col">
+<p class="label">Facebook feed</p>
+<article class="post fb">
+<div class="who"><div class="av" aria-hidden="true">PLC</div><div><b>Private Luxury Collection</b><small>Sponsored</small></div></div>
+<p class="msg" data-body></p>
+<div class="track" data-track></div>
+<div class="nav"><button type="button" data-prev aria-label="Previous card"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0F0F12" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><div class="dots" data-dots></div><button type="button" data-next aria-label="Next card"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0F0F12" stroke-width="1.6" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div>
+</article>
+</div>
+<div class="col">
+<p class="label">Instagram feed</p>
+<article class="post ig">
+<div class="who"><div class="av" aria-hidden="true">PLC</div><div><b>privateluxurycollection</b><small>Sponsored</small></div></div>
+<div class="track" data-track></div>
+<div class="nav" style="padding-top:12px"><button type="button" data-prev aria-label="Previous card"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0F0F12" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><div class="dots" data-dots></div><button type="button" data-next aria-label="Next card"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0F0F12" stroke-width="1.6" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div>
+<p class="msg"><b>privateluxurycollection</b><span data-body></span></p>
+</article>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="rule"></div>
+<h2>2. A dedicated invitation</h2>
+<p class="sub">Shown from mid-January to people who have already visited the campaign page or follow Private Luxury Collection, and who have not yet enquired. A single image, with the details in the caption.</p>
+<div class="row">
+<div class="col">
+<p class="label">Facebook feed</p>
+<article class="post">
+<div class="who"><div class="av" aria-hidden="true">PLC</div><div><b>Private Luxury Collection</b><small>Sponsored</small></div></div>
+<p class="msg" data-invite></p>
+<div class="card" style="border:0;border-radius:0;margin:0"><img src="img/briefing.jpg" alt="A living room opening onto a terrace and a bay" width="800" height="800"><div class="cbody"><div><b>Buying a home abroad: a private briefing</b><span>Online · February 2027 · With Immigrant Invest</span></div><span class="cta">Sign up</span></div></div>
+</article>
+</div>
+<div class="col">
+<p class="label">Instagram feed</p>
+<article class="post ig">
+<div class="who"><div class="av" aria-hidden="true">PLC</div><div><b>privateluxurycollection</b><small>Sponsored</small></div></div>
+<div class="card"><img src="img/briefing.jpg" alt="A living room opening onto a terrace and a bay" width="800" height="800"><div class="cbody"><div><b>Buying a home abroad: a private briefing</b><span>Online · February 2027</span></div><span class="cta">Sign up</span></div></div>
+<p class="msg"><b>privateluxurycollection</b><span data-invite></span></p>
+</article>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">Draft for discussion. Not live. On the day, Facebook and Instagram set the final look, which varies a little by device.<br>Private Luxury Collection · Vilamoura, Portugal · AMI 19171 · keely@privateluxurycollection.com · +351 915 471 151</div>
+</footer>
+
+<script>
+const CARDS={
+riviera:['Riviera Residences, Abu Dhabi','From €787,000 (approx. £660,000) · Waterfront, Al Reem Island'],
+iconic:['Iconic Residences, Dubai','From €822,000 (approx. £690,000) · Interiors by Pininfarina'],
+'legend-hill':['Legend Hill, Mauritius','From €1.1M (approx. £920,000) · Villas with infinity pools'],
+'the-peaks':['The Peaks, Montenegro','From €1.16M (approx. £970,000) · Golf-front, Adriatic views'],
+leptos:['Maleme Beach Villas, Crete','From €1.13M (approx. £950,000) · By the sea, near Chania'],
+entreaguas:['EntreÁguas, Brazil','From €3.1M (approx. £2.59M) · Direct beach access'],
+camaleao:['Camaleão, Algarve','From €580,000 (approx. £485,000) · 600 m from the beach'],
+briefing:['Not sure where yet? Join our briefing','Online · February 2027 · With Immigrant Invest']};
+const ORDER=['riviera','iconic','legend-hill','the-peaks','leptos','entreaguas','camaleao','briefing'];
+const BODY='A private selection of new homes, chosen by Private Luxury Collection. Abu Dhabi, Dubai, Mauritius, Montenegro, Greece, Brazil and Portugal: swipe through, then request the details on the ones that interest you. Not sure where to start? Join our private online briefing in February.';
+const INVITE='Considering a home abroad, but not yet sure where, or how? In February, Private Luxury Collection and Immigrant Invest are holding a private online briefing: how the locations compare as places to live and own a home, how buying works abroad, and the questions to ask about residence and tax before you buy. Register your interest.';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function card(id){const [n,d]=CARDS[id];const cta=id==='briefing'?'Sign up':'Learn more';return `<div class="card"><img src="img/${id}.jpg" alt="${esc(n)}" loading="lazy" width="800" height="800"><div class="cbody"><div><b>${esc(n)}</b><span>${esc(d)}</span></div><span class="cta">${cta}</span></div></div>`}
+document.querySelectorAll('[data-body]').forEach(e=>e.textContent=' '+BODY);
+document.querySelectorAll('[data-invite]').forEach(e=>e.textContent=' '+INVITE);
+document.querySelectorAll('.post').forEach(p=>{
+const t=p.querySelector('[data-track]');if(!t)return;
+t.innerHTML=ORDER.map(card).join('');
+p.querySelector('[data-dots]').innerHTML=ORDER.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('');
+const step=()=>t.querySelector('.card').getBoundingClientRect().width+(p.classList.contains('ig')?0:8);
+const smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+p.querySelector('[data-prev]').onclick=()=>t.scrollBy({left:-step(),behavior:smooth});
+p.querySelector('[data-next]').onclick=()=>t.scrollBy({left:step(),behavior:smooth});
+t.addEventListener('scroll',()=>{const i=Math.round(t.scrollLeft/step());p.querySelectorAll('[data-dots] i').forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
+requestAnimationFrame(()=>{t.scrollLeft=t.scrollWidth});
+});
+</script>
+</body>
+</html>
