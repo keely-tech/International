@@ -94,6 +94,40 @@ h1,h2,h3{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;text-wrap
 <div id="flow">
 
 <style>
+.detail{padding-block:clamp(44px,6vw,88px);background:var(--bg)}
+.detail h2{font-size:clamp(26px,3.2vw,36px)}
+.dhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.garr{display:flex;gap:8px}
+.ga{width:48px;height:48px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:20px;cursor:pointer}
+.ga:hover{background:var(--gold);color:var(--black)}
+@media(max-width:600px){.garr{display:none}}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin:0 0 clamp(28px,4vw,44px);scrollbar-width:thin}
+.gal figure{flex:0 0 auto;margin:0;scroll-snap-align:start;height:clamp(240px,34vw,420px);background:#1b1b20}
+.gal img{height:100%;width:auto;display:block;object-fit:cover}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.dgrid.novid{grid-template-columns:minmax(0,1fr)}
+.why{font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(17px,1.6vw,19px);line-height:1.65;color:var(--ink);margin:0 0 26px;max-width:62ch}
+.kf{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:0;border-top:1px solid var(--rule);padding-top:18px}
+.kf dt{font-size:14px;color:var(--mute)}
+.kf dd{margin:0;font-size:15px;color:var(--soft)}
+.dvid{justify-self:end;width:min(100%,320px)}
+.dvid video{width:100%;aspect-ratio:9/16;background:#1b1b20;display:block}
+.dvid p{font-size:13px;color:var(--mute);margin:8px 0 0}
+.detail .ask{margin-top:28px}
+@media(max-width:860px){.dgrid{grid-template-columns:1fr}.dvid{justify-self:start}}
+@media(max-width:520px){.kf{grid-template-columns:1fr;gap:2px}.kf dd{margin-bottom:10px}}
+</style>
+<section class="detail" id="detail" hidden><div class="wrap">
+  <div class="dhead"><h2 id="detTitle"></h2><div class="garr"><button type="button" class="ga" id="gPrev" aria-label="Previous image">&#8592;</button><button type="button" class="ga" id="gNext" aria-label="Next image">&#8594;</button></div></div>
+  <div class="gal" id="detGal" role="list" aria-label="Images"></div>
+  <div class="dgrid" id="detGrid">
+    <div><p class="why" id="detWhy"></p><dl class="kf" id="detFacts"></dl>
+      <div class="ask"><a class="btn" href="#enquire" data-go="form">Request pricing and floor plans</a></div></div>
+    <div class="dvid" id="detVid"></div>
+  </div>
+</div></section>
+
+<style>
 .enquire{background:var(--black);color:var(--off);padding-block:clamp(44px,6vw,88px);scroll-margin-top:0}
 .enquire .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
 .enquire h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
@@ -270,6 +304,24 @@ const DEV=[
  {id:'entreaguas',ref:'PL/1075',name:'EntreÁguas Milagres',place:'Patacho Beach, Alagoas, Brazil',story:'Every residence opens onto the beach.',eur:'€3,095,000',gbp:'£2,590,000',min:2590,facts:["Beachfront on Brazil's Coral Coast",'Private beach club and spa','Architecture by Marcelo Franco'],img:'375492/43fce724-140e-4f30-9004-843a5ab83757.jpeg'},
  {id:'camaleao',ref:'PL/1158',name:'Camaleão',place:'Castro Marim, Algarve, Portugal',story:'Award-winning design, 600 metres from the beach.',eur:'€580,000',gbp:'£485,000',min:485,facts:['Apartments and two-bedroom villas with private pools','Architecture by Luís Rebelo de Andrade','Beside the Castro Marim nature reserve'],img:'384533/73f7ae50-dbd6-494e-bbd1-81298a4dd00d.jpg'}
 ];
+/* ---------- Development detail (gallery, key facts, PLC view). Only facts confirmed with Keely appear here. ---------- */
+const DETAIL={
+ iconic:{
+  why:"Iconic Residences sits in Dubai Internet City, minutes from the Palm, and its identity is clear from the first room: interiors by Pininfarina, a name better known for cars than for homes. The sea-facing pool sits at height, and the apartments run from one to four bedrooms. With handover planned for late 2027, it suits a buyer who wants a Dubai base with a distinct design signature and a timeline close enough to plan around.",
+  facts:[['Location','Dubai Internet City, Dubai'],['Homes','One to four-bedroom apartments'],['Interiors','Pininfarina'],['Setting','Minutes from the Palm'],['Amenities','Sea-facing infinity pool'],['Handover','Late 2027'],['From','€822,000 (approx. £690,000)']],
+  imgs:[['01','Infinity pool overlooking the Palm at sunset'],['02','Iconic Residences tower in Dubai Internet City'],['03','Living room and balcony with sea views'],['04','Apartment living room'],['05','Arrival and lobby'],['06','Elevated terrace overlooking the city']],
+  video:true},
+ riviera:{
+  why:"Al Reem Island is a residential island on the water, close to the centre of Abu Dhabi. Riviera Residences is built around that setting, with four pools, including a sports pool, and a planned waterfront promenade. Apartments run from one to three bedrooms. It suits a buyer who wants a calm residential base in Abu Dhabi, with the water on the doorstep and the city within easy reach.",
+  facts:[['Location','Al Reem Island, Abu Dhabi'],['Homes','One to three-bedroom apartments'],['Amenities','Four pools, including a sports pool'],['Waterfront','Planned promenade'],['From','€787,000 (approx. £660,000)']],
+  imgs:[['01','Riviera Residences on the Al Reem Island waterfront'],['02','The towers from the water at dusk'],['03','Balcony view over the lagoon'],['04','Pool deck with the city skyline'],['05','Waterfront promenade'],['06','Infinity pool and gardens']],
+  video:true},
+ 'the-peaks':{
+  why:"The Peaks sits within Luštica Bay, on Montenegro's first championship golf course, an 18-hole course designed by Gary Player. Its villas, townhouses and apartments are set above the bay, with views across the Adriatic. It suits a buyer who wants the Adriatic coast at a quieter, greener pace, with golf on the doorstep.",
+  facts:[['Location','Luštica Bay, Tivat, Montenegro'],['Homes','Villas, townhouses and apartments'],['Golf',"Montenegro's first championship course, 18 holes by Gary Player"],['Views','Elevated, across the Adriatic'],['From','€1,156,000 (approx. £970,000)']],
+  imgs:[['01','Pool terrace looking across the bay to the mountains'],['02','Villa terrace with infinity pool and sea view'],['03','Covered terrace with arches over the bay'],['04','Open living space onto the terrace and pool'],['05','Villa exterior with pergola and pool'],['06','Bathroom opening onto a private garden']],
+  video:true}
+};
 const $=id=>document.getElementById(id);
 const track=(ev,data,custom)=>{if(window.fbq)fbq(custom?'trackCustom':'track',ev,data)};
 const gaEvent=(ev,data)=>{if(window.gtag)gtag('event',ev,data)};
@@ -304,8 +356,18 @@ function render(){
   $('grid').innerHTML=others.map((x,i)=>card(x,!d&&i===others.length-1)).join('');
   $('collTitle').textContent=d?'Also in the collection':'Seven developments, one adviser';
   // Order: a development visitor sees its form first; a collection visitor sees the developments first.
-  const order=d?['enquire','advisory','process','collection']:['collection','enquire','advisory','process'];
+  const order=d?['detail','enquire','advisory','process','collection']:['collection','enquire','advisory','process','detail'];
   order.forEach(k=>$('flow').appendChild($(k)));
+  const x=d&&DETAIL[d.id];
+  $('detail').hidden=!x;
+  if(x){
+    $('detTitle').textContent='About '+d.name;
+    $('detGal').innerHTML=x.imgs.map(([n,alt],i)=>`<figure role="listitem"><img src="img/${d.id}/${n}.jpg" alt="${esc(alt)}" ${i?'loading="lazy"':''} decoding="async"></figure>`).join('');
+    $('detWhy').textContent=x.why;
+    $('detFacts').innerHTML=x.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+    $('detVid').innerHTML=x.video?`<video controls muted playsinline preload="none" poster="media/${d.id}.jpg" aria-label="${esc(d.name)} film"><source src="media/${d.id}.mp4" type="video/mp4"></video><p>Developer's film, shown without sound.</p>`:'';
+    $('detGrid').classList.toggle('novid',!x.video);
+  }
   if(d){
     $('heroPhoto').innerHTML=photo(d,2000)+(LIVE?'':'<span class="note">Live page: '+esc(d.name)+' CRM photo</span>');
     $('heroPhoto').setAttribute('aria-label',d.name+', '+d.place);
@@ -331,6 +393,9 @@ function render(){
 }
 render();
 addEventListener('hashchange',()=>{render();scrollTo({top:0})});
+
+/* ---------- Gallery arrows ---------- */
+['gPrev','gNext'].forEach((b,i)=>$(b).addEventListener('click',()=>{const g=$('detGal');g.scrollBy({left:(i?1:-1)*g.clientWidth*0.8,behavior:'smooth'})}));
 
 /* ---------- Navigation to the form ---------- */
 function toForm(){$('enquire').scrollIntoView({behavior:'smooth'});setTimeout(()=>{const el=$('step1').hidden?$('name'):document.querySelector('#checks input');el&&el.focus({preventScroll:true})},500)}
