@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The International Collection</title>
-<meta name="claude:search" content="Campaign landing page for The International Collection by Private Luxury Collection: seven selected property developments across Abu Dhabi, Dubai, Mauritius, Montenegro, Greece, Brazil and the Algarve. A visitor arriving from an advert sees that development first, then a two-step information request form; a collection visitor sees the developments first. Editorial black, off-white and gold design with serif headings, like a private sale catalogue.">
+<meta name="claude:search" content="Campaign landing page for The International Collection by Private Luxury Collection: seven selected property developments across Abu Dhabi, Dubai, Mauritius, Montenegro, Greece, Brazil and Portugal. A visitor arriving from an advert sees that development first, then a two-step information request form; a collection visitor sees the developments first. Editorial black, off-white and gold design with serif headings, like a private sale catalogue.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://cdn.proppy.app">
@@ -69,9 +69,9 @@ h1,h2,h3{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;text-wrap
     <span class="note" id="heroNote">Live page: CRM photo</span>
   </div>
   <div class="wrap">
-    <p class="eyebrow" id="heroEyebrow">Abu Dhabi · Dubai · Mauritius · Montenegro · Greece · Brazil · Algarve</p>
+    <p class="eyebrow" id="heroEyebrow">Abu Dhabi · Dubai · Mauritius · Montenegro · Greece · Brazil · Portugal</p>
     <h1 id="heroTitle">International property. A more considered approach.</h1>
-    <p class="sub" id="heroSub">Seven selected developments, from Abu Dhabi to the Algarve. Private Luxury Collection is your single point of contact for development information, introductions to the developer and guidance throughout your enquiry.</p>
+    <p class="sub" id="heroSub">Seven selected developments, from Abu Dhabi to Portugal. Private Luxury Collection is your single point of contact for development information, introductions to the developer and guidance throughout your enquiry.</p>
     <div class="row">
       <a class="btn" href="#collection" id="heroCta">Explore the developments</a>
       <a class="link" href="#enquire" id="heroAlt">Request information</a>
@@ -403,9 +403,9 @@ function render(){
     const f=DEV[0];
     $('heroPhoto').innerHTML=photo(f,2000)+(LIVE?'':'<span class="note">Live page: '+esc(f.name)+' CRM photo</span>');
     $('heroPhoto').setAttribute('aria-label',f.name+', '+f.place);
-    $('heroEyebrow').textContent='Abu Dhabi · Dubai · Mauritius · Montenegro · Greece · Brazil · Algarve';
+    $('heroEyebrow').textContent='Abu Dhabi · Dubai · Mauritius · Montenegro · Greece · Brazil · Portugal';
     $('heroTitle').textContent='International property. A more considered approach.';
-    $('heroSub').textContent='Seven selected developments, from Abu Dhabi to the Algarve. Private Luxury Collection is your single point of contact for development information, introductions to the developer and guidance throughout your enquiry.';
+    $('heroSub').textContent='Seven selected developments, from Abu Dhabi to Portugal. Private Luxury Collection is your single point of contact for development information, introductions to the developer and guidance throughout your enquiry.';
     $('heroCta').textContent='Explore the developments';$('heroCta').href='#collection';delete $('heroCta').dataset.go;
     $('heroAlt').textContent='Request information';$('heroAlt').href='#enquire';
     $('formTitle').textContent='Request development information';
